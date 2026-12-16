@@ -5,7 +5,7 @@ One folder per article: blog/posts/<slug>/ with
   meta.json  {"date": "2026-12-16", "sources": [["The Star, 15 Dec 2026", "https://..."]]}
   en.md      first line "# Title", second block = one-line summary, then the article
   bm.md      the same in Malay (either language may be missing)
-  art.png    the illustration, 1200 x 630 (optional; also the share picture)
+  art.jpg    (or art.png) the illustration, 1200 x 630 (optional; also the share picture)
 The last paragraph is the note about the author. Links are written [words](https://...).
 The build stops if a draft still holds a [TANYA ...] gap.
 """
@@ -48,7 +48,7 @@ def load():
         if not (d/'meta.json').exists(): continue
         p = {'slug': d.name, **json.loads((d/'meta.json').read_text())}
         if not re.fullmatch(r'[a-z0-9-]+', d.name): sys.exit(f'Bad folder name: {d.name}')
-        p['art'] = f'/art/{d.name}.png' if (d/'art.png').exists() else ''
+        p['art'] = next((f'/art/{d.name}.{x}' for x in ('jpg', 'png') if (d/f'art.{x}').exists()), '')
         for l in DIR:
             f = d/f'{l}.md'
             if not f.exists(): continue
@@ -137,7 +137,7 @@ def put(path, text):
 posts = load(); pub = json.loads((ROOT/'blog'/'published.json').read_text())
 for d in (*DIR.values(), 'art'): shutil.rmtree(OUT/d, ignore_errors=True)
 for p in posts:
-    if p['art']: (OUT/'art').mkdir(parents=True, exist_ok=True); shutil.copy(POSTS/p['slug']/'art.png', OUT/p['art'][1:])
+    if p['art']: (OUT/'art').mkdir(parents=True, exist_ok=True); shutil.copy(POSTS/p['slug']/('art.'+p['art'][-3:]), OUT/p['art'][1:])
 put('index.html', home('en', posts, pub)); put('bm/index.html', home('bm', posts, pub))
 urls = ['/', '/bm/']; items = ''
 for p in posts:

@@ -42,6 +42,7 @@ section{padding:72px 0}
 .has-art{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:24px;align-items:start}
 .has-art img{width:100%;height:auto;border-radius:12px;image-rendering:pixelated;display:block}
 .art{width:100%;height:auto;border-radius:20px;image-rendering:pixelated;display:block;margin-top:32px}
+img[src$='.jpg']{image-rendering:auto!important}
 .empty{margin:24px 0 0;color:var(--muted)}
 .about{background:var(--navy);color:#fff}
 .about .h2{color:#fff}
