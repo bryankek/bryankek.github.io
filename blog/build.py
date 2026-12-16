@@ -117,14 +117,14 @@ def page(l, title, desc, path, body, kind='website', alt=None, extra='', img='')
 def nav(l, tabs):
     home = '/' if l == 'en' else '/bm/'
     return f'''<div class="nav-hold"><nav class="nav"><a class="name" href="{home}"><span>Dr Bryan</span> Kek<i></i></a>
-<a class="l" href="{home}#writing">{T[l]['writing']}</a><a class="l" href="{ABOUT[l]}#projects">{T[l]['projects']}</a><a class="l" href="{ABOUT[l]}">{T[l]['about']}</a><a class="l" href="{ABOUT[l]}#contact">{T[l]['contact']}</a>
+<a class="l" href="{home}#writing">{T[l]['writing']}</a><a class="l" href="{home}#projects">{T[l]['projects']}</a><a class="l" href="{home}#about">{T[l]['about']}</a><a class="l" href="{home}#contact">{T[l]['contact']}</a>
 <div class="tabs">{tabs}</div></nav></div>'''
 def tabs(l, urls):
     n = {'en': 'English', 'bm': 'Melayu'}
     return ''.join(f'<a href="{urls[k]}" lang="{HL[k]}"{" aria-current=page" if k==l else ""}>{n[k]}</a>' for k in urls)
 def foot(l):
     t = T[l]
-    return f'''<footer><div class="wrap"><a href="{WA}">WhatsApp {PHONE}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="{ABOUT[l]}">{t['about']}</a><a href="/mediakit/">{t['kit']}</a><a href="{'/en/' if l=='en' else '/ms/'}">{t['old']}</a><a href="/feed.xml">RSS</a>
+    return f'''<footer><div class="wrap"><a href="{WA}">WhatsApp {PHONE}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="{HOME[l]}#about">{t['about']}</a><a href="/mediakit/">{t['kit']}</a><a href="{'/en/' if l=='en' else '/ms/'}">{t['old']}</a><a href="/feed.xml">RSS</a>
 <p>© {date.today().year} Dr Bryan Kek</p></div></footer>'''
 def share(name, title, art=None):
     """Draws the share picture and returns its address. The code at the end changes with the picture, so apps fetch the new one."""
@@ -137,12 +137,16 @@ def sharebar(l, title, url):
     t = T[l]
     return f"""<div class="share"><strong>{t['share']}</strong><a class="btn y" href="https://wa.me/?text={quote(title+' '+url)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="https://www.facebook.com/sharer/sharer.php?u={quote(url, safe='')}" target="_blank" rel="noopener">Facebook</a><button class="btn copy" type="button" data-url="{url}" data-done="{t['copied']}">{t['copy']}</button></div>"""
 COPY = """document.addEventListener('click',async function(v){var b=v.target.closest('.copy');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.url);b.textContent=b.dataset.done}catch(x){prompt('',b.dataset.url)}});"""
-# The home page is a feed. The newest article is open in the page itself. Each older one is a short card
+# The home page is a feed. A menu link jumps straight to its section, so the articles in between stay closed.
+# When an article above the reader opens, the page moves by the same height, so the reader's place is kept.
+# The newest article is open in the page itself. Each older one is a short card
 # that opens in full just before the reader reaches it. Without scripts the cards are ordinary links.
 FEED = """(function(){var wait=[].slice.call(document.querySelectorAll('.entry[data-src]'));if(!window.IntersectionObserver||!window.fetch)return;
-function open(el){var src=el.dataset.src;if(!src)return;el.removeAttribute('data-src');see.unobserve(el);fetch(src).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var d=new DOMParser().parseFromString(t,'text/html');var b=d.querySelector('.body'),s=d.querySelector('.share');if(!b)throw 0;el.querySelector('.teaser').replaceWith(document.importNode(b,true));if(s)el.append(document.importNode(s,true));el.classList.add('open')}).catch(function(){})}
+function open(el){var src=el.dataset.src;if(!src)return;el.removeAttribute('data-src');see.unobserve(el);fetch(src).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var d=new DOMParser().parseFromString(t,'text/html');var b=d.querySelector('.body'),s=d.querySelector('.share');if(!b)throw 0;var above=el.getBoundingClientRect().bottom<=90,h=el.offsetHeight;el.querySelector('.teaser').replaceWith(document.importNode(b,true));if(s)el.append(document.importNode(s,true));el.classList.add('open');if(above)scrollBy({top:el.offsetHeight-h,behavior:'instant'})}).catch(function(){})}
 var see=new IntersectionObserver(function(list){list.forEach(function(x){if(x.isIntersecting)open(x.target)})},{rootMargin:'1200px 0px'});wait.forEach(function(el){see.observe(el)});
-if(/^#(about|projects|contact)$/.test(location.hash))location.replace(document.body.dataset.about+(location.hash==='#about'?'':location.hash))})();"""
+})();
+document.addEventListener('click',function(v){var a=v.target.closest('a[href*="#"]');if(!a||a.pathname!==location.pathname||v.ctrlKey||v.metaKey||v.shiftKey)return;var t=document.getElementById(a.hash.slice(1));if(!t)return;v.preventDefault();history.pushState(null,'',a.hash);t.scrollIntoView({behavior:'instant'})});
+if(location.hash.length>1){var go=document.getElementById(location.hash.slice(1)),moved=false;['wheel','touchstart','keydown'].forEach(function(k){addEventListener(k,function(){moved=true},{once:true,passive:true})});var set=function(){if(go&&!moved)go.scrollIntoView({behavior:'instant'})};set();addEventListener('load',set);if(document.fonts)document.fonts.ready.then(set)}"""
 def entry(p, l, first):
     t, a = T[l], p[l]; path = f"/{DIR[l]}/{p['slug']}/"
     pic = f'<a href="{path}" tabindex="-1" aria-hidden="true"><img class="art" src="{p["art"]}" width="1200" height="630" alt=""{"" if first else " loading=lazy"}></a>' if p['art'] else ''
@@ -155,28 +159,29 @@ def home(l, posts, pub):
     pl = ''.join(f"""<li><a class="item small" href="{e(x['url'])}" target="_blank" rel="noopener"><span class="from">{e(x['outlet'])}<br>{day(x['date'],l)}</span><h3 lang="en">{e(x['title'])}</h3></a></li>""" for x in pub)
     body = f"""{nav(l, tabs(l, HOME))}
 <main id="main">
-<header class="hero"><div class="wrap"><div><h1>{t['hero']}</h1><p class="lead">{t['lead']}</p><div class="links"><a class="btn y" href="{WA}" target="_blank" rel="noopener">{t['cta']}</a><a class="btn" href="{ABOUT[l]}">{t['cta2']}</a></div></div><img class="face" src="/assets/blog-portrait.webp" width="640" height="640" alt="Dr Bryan Kek"></div></header>
+<header class="hero"><div class="wrap"><div><h1>{t['hero']}</h1><p class="lead">{t['lead']}</p><div class="links"><a class="btn y" href="{WA}" target="_blank" rel="noopener">{t['cta']}</a><a class="btn" href="#about">{t['cta2']}</a></div></div><img class="face" src="/assets/blog-portrait.webp" width="640" height="640" alt="Dr Bryan Kek"></div></header>
 <section id="writing" class="feed" aria-label="{t['writing']}"><div class="col">{feed or f'<p class="empty">{t["empty"]}</p>'}{f'<p class="end">{t["end"]}</p>' if len(mine) > 1 else ''}</div></section>
 <section id="published" style="padding-top:0"><div class="wrap"><h2 class="h2">{t['pub']}</h2><ul class="list">{pl}</ul></div></section>
+{sections(l)}
 </main>{foot(l)}
-<script>document.body.dataset.about='{ABOUT[l]}';{COPY}
+<script>{COPY}
 {FEED}</script>"""
     return page(l, 'Dr Bryan Kek', t['lead'], HOME[l], body, alt=HOME, img=share(f'home-{l}', t['hero']))
-def about(l):
+def sections(l):
     t = T[l]
     cv = ''.join(f'<li><span>{a}</span><div><b>{b}</b><span>{c}</span></div></li>' for a, b, c in t['cv'])
     wk = ''.join(f"""<li><a class="item work" href="{u}" target="_blank" rel="noopener"><img src="{LOGO[n]}" width="72" height="72" alt=""><div><h3>{n}</h3><span class="from">{re.sub("https://|/en$", "", u)}</span><p>{x}</p></div></a></li>""" for n, u, x in t['work'])
     bio = ''.join(f'<p>{x}</p>' for x in t['bio'])
     so = ''.join(f'<a class="btn" href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SOCIAL)
-    body = f"""{nav(l, tabs(l, ABOUT))}
-<main id="main">
-<section class="about on top"><div class="wrap"><div><img class="face" src="/assets/blog-portrait.webp" width="640" height="640" alt="Dr Bryan Kek"><h1 class="h2">{t['about']}</h1>{bio}<p>{t['disc']}</p></div><ul class="cv">{cv}</ul></div></section>
-<section id="projects"><div class="wrap"><h2 class="h2">{t['projects']}</h2><ul class="list">{wk}</ul></div></section>
-<section id="contact" style="padding-top:0"><div class="wrap"><h2 class="h2">{t['contact']}</h2><p class="lead">{t['contactp']} <b>{t['emg']}</b></p>
+    return f"""<section id="projects" style="padding-top:0"><div class="wrap"><h2 class="h2">{t['projects']}</h2><ul class="list">{wk}</ul></div></section>
+<section id="about" class="about on"><div class="wrap"><div><h2 class="h2">{t['about']}</h2>{bio}<p>{t['disc']}</p></div><ul class="cv">{cv}</ul></div></section>
+<section id="contact"><div class="wrap"><h2 class="h2">{t['contact']}</h2><p class="lead">{t['contactp']} <b>{t['emg']}</b></p>
 <ul class="reach"><li><span>WhatsApp</span><a href="{WA}" target="_blank" rel="noopener">{PHONE}</a></li><li><span>{t['call']}</span><a href="{TEL}">{PHONE}</a></li><li><span>{t['email']}</span><a href="mailto:{MAIL}">{MAIL}</a></li></ul>
-<h3 class="follow">{t['follow']}</h3><div class="links">{so}</div></div></section>
-</main>{foot(l)}"""
-    return page(l, f"{t['about']} | Dr Bryan Kek", t['bio'][2], ABOUT[l], body, alt=ABOUT, img=share(f'home-{l}', t['hero']))
+<h3 class="follow">{t['follow']}</h3><div class="links">{so}</div></div></section>"""
+def moved(l):
+    to = HOME[l]
+    return f"""<!DOCTYPE html><html lang="{HL[l]}"><meta charset="utf-8"><title>Dr Bryan Kek</title><link rel="canonical" href="{SITE}{to}"><meta http-equiv="refresh" content="0;url={to}#about"><script>location.replace('{to}'+(location.hash||'#about'))</script><a href="{to}#about">{T[l]['about']}</a></html>
+"""
 def article(p, l, after):
     t, a = T[l], p[l]; path = f"/{DIR[l]}/{p['slug']}/"; url = SITE + path
     urls = {k: f"/{DIR[k]}/{p['slug']}/" for k in DIR if k in p}
@@ -199,8 +204,8 @@ for d in (*DIR.values(), 'art'): shutil.rmtree(OUT/d, ignore_errors=True)
 for p in posts:
     if p['art']: (OUT/'art').mkdir(parents=True, exist_ok=True); shutil.copy(POSTS/p['slug']/('art.'+p['art'][-3:]), OUT/p['art'][1:])
 put('index.html', home('en', posts, pub)); put('bm/index.html', home('bm', posts, pub))
-for l in ABOUT: put(ABOUT[l][1:] + 'index.html', about(l))
-urls = [*HOME.values(), *ABOUT.values()]; items = ''
+for l in ABOUT: put(ABOUT[l][1:] + 'index.html', moved(l))
+urls = [*HOME.values()]; items = ''
 for i, p in enumerate(posts):
     for l in DIR:
         if l not in p: continue

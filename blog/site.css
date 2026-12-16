@@ -2,7 +2,7 @@
 :root{--navy:#202070;--navy-deep:#16165a;--ink:#1b315e;--muted:#4a4a78;--yellow:#eebd00;--mist:#e8f6fd;--mist-line:#cdeaf8;--line:#e4e4f0;--on-navy:#c7c7f0;--green:#1a7f37;
 --display:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;--sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
+html{-webkit-text-size-adjust:100%;overflow-anchor:none;scroll-padding-top:96px}
 body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--navy)}
 :focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:4px}
@@ -56,7 +56,6 @@ img[src$='.jpg']{image-rendering:auto!important}
 .more a:not(.btn){display:block;border-top:1px solid var(--line);padding:24px 0;font:800 24px/1.25 var(--display);text-decoration:none}.more a:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:4px;text-underline-offset:5px}
 .more span{display:block;font:500 14px/1.6 var(--sans);color:var(--muted)}
 .more+p{margin:0;padding-bottom:64px}
-.about.top{padding-top:132px}.about .face{max-width:180px;border-width:6px;margin-bottom:28px}
 .empty{margin:24px 0 0;color:var(--muted)}
 .about{background:var(--navy);color:#fff}
 .about .h2{color:#fff}
@@ -111,9 +110,9 @@ section{padding:52px 0}.h2{font-size:28px}
 .has-art{grid-template-columns:minmax(0,1fr);gap:12px}.has-art img{order:-1}.art{margin-top:24px;border-radius:14px}
 .about .wrap{grid-template-columns:minmax(0,1fr);gap:32px}
 .reach{grid-template-columns:minmax(0,1fr);gap:16px}.reach a{font-size:23px}
-.feed{padding:40px 0}.entry h2{font-size:30px}.entry+.entry{padding-top:40px}.entry .body{padding-top:24px}.teaser{font-size:18px}.about.top{padding-top:108px}.about .face{max-width:120px;margin-bottom:20px}
+.feed{padding:40px 0}.entry h2{font-size:30px}.entry+.entry{padding-top:40px}.entry .body{padding-top:24px}.teaser{font-size:18px}
 .hero .face{max-width:120px}.hero{padding-bottom:36px}
 .post-head{padding:104px 0 32px;border-bottom-left-radius:44px}.post-head h1{font-size:32px}
 .by .tabs{margin-left:0}.body{font-size:18px;padding-top:32px}}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.btn{transition:background .15s,transform .1s}}
+@media(prefers-reduced-motion:no-preference){.btn{transition:background .15s,transform .1s}}
 @media print{.nav-hold,.share,footer{display:none}.post-head{background:none;padding:0}}
