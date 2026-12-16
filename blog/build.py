@@ -2,8 +2,8 @@
 """Builds the blog from blog/posts into plain HTML. Run: python3 blog/build.py
 
 One folder per article: blog/posts/<slug>/ with
-  meta.json  {"date": "2026-12-16", "at": "2026-12-16T13:28", "share": "..."}  (at = when it went up; the newest is first)
-             share is the short English caption for WhatsApp and Facebook, used on both language pages
+  meta.json  {"date": "2026-12-16", "at": "2026-12-16T13:28", "share": "...", "share_bm": "..."}  (at = when it went up; the newest is first)
+             share and share_bm are the short captions for WhatsApp and Facebook. Each page uses the one in its own language
   en.md      first line "# Title", second block = one-line summary, then the article
   bm.md      the same in Malay (either language may be missing)
   art.jpg    (or art.png) the illustration, 1200 x 630 (optional; also the share picture)
@@ -152,7 +152,7 @@ def sharebar(l, title, url, text):
     from urllib.parse import quote
     t = T[l]; msg = f"*{title}*\n\n{text}\n\n{url}"
     return f"""<div class="share"><strong>{t['share']}</strong><a class="btn y" href="https://wa.me/?text={quote(msg, safe='')}" target="_blank" rel="noopener">WhatsApp</a><a class="btn fb" href="https://www.facebook.com/sharer/sharer.php?u={quote(url, safe='')}" target="_blank" rel="noopener" data-text="{e(text)}" data-done="{t['fbdone']}">Facebook</a><button class="btn copy" type="button" data-url="{url}" data-done="{t['copied']}">{t['copy']}</button><p class="share-note" role="status">{t['fbnote']}</p></div>"""
-def caption(p, l): return p.get('share') or p.get('en', p[l])['sum']
+def caption(p, l): return p.get({'en': 'share', 'bm': 'share_bm'}[l]) or p[l]['sum']
 COPY = """document.addEventListener('click',async function(v){var f=v.target.closest('.fb');if(f){var a=document.createElement('textarea');a.value=f.dataset.text;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.append(a);a.select();a.setSelectionRange(0,a.value.length);var ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();if(ok)f.parentNode.querySelector('.share-note').textContent=f.dataset.done;return}var b=v.target.closest('.copy');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.url);b.textContent=b.dataset.done}catch(x){prompt('',b.dataset.url)}});"""
 # The home page is a feed. A menu link jumps straight to its section, so the articles in between stay closed.
 # When an article above the reader opens, the page moves by the same height, so the reader's place is kept.
