@@ -83,6 +83,7 @@ footer p{margin:0;flex-basis:100%}
 .body a:hover{background:#fff6cf}
 .share{display:flex;border-top:4px solid var(--yellow);padding-top:24px;flex-wrap:wrap;gap:10px;align-items:center;padding-bottom:64px}
 .share strong{flex-basis:100%;color:var(--navy)}
+.hero .links{margin-top:28px}.hero .btn{min-height:50px;padding:12px 24px;font-size:16px}
 @media(max-width:980px){.nav a.l{display:none}}
 @media(max-width:760px){
 .wrap,.col{padding:0 20px}

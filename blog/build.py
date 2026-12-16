@@ -29,7 +29,7 @@ T = {
      'I spent six years as a government medical officer. Four of them were in the emergency department at Hospital Tampin, through the COVID-19 years.',
      'Today I am a general practitioner at Klinik Merdeka in Batu Berendam. I also see patients at home, some of them near the end of life. Often what a family needs is somebody who will come, explain, and stay.',
      'Outside the clinic I write, build software, and walk around looking at drains and junctions with friends who care about the same things.'],
-   projects='What I am building', contact='Contact', contactp='For a house call, a question about something I wrote, or a problem on your street. If I am slow to reply, I am probably with a patient.', emg='In an emergency, call 999.', call='Call', email='Email', follow='Follow',
+   cta='WhatsApp me', cta2='Read my writing', projects='What I am building', contact='Contact', contactp='For a house call, a question about something I wrote, or a problem on your street. If I am slow to reply, I am probably with a patient.', emg='In an emergency, call 999.', call='Call', email='Email', follow='Follow',
    work=[('PANTAU Melaka','https://pantaumelaka.org','Volunteers who check drains, roads, utilities and traffic on site, write to the agency in charge, and publish the reply. I am one of four founders. It is a working group within Parti BERSAMA.'),
     ('BERSAMA Wiki','https://wiki.bersama.space/en','A free encyclopedia on Parti BERSAMA Malaysia, its people and its policies, so you can check for yourself. I keep it as a volunteer. It is not the official party site.'),
     ('SiviDesk','https://sividesk.com','Software for civic groups. It takes in a complaint, helps write the letter, tracks the reply and puts the result on a public page. PANTAU already runs on it. I am still building it.')],
@@ -42,7 +42,7 @@ T = {
      'Enam tahun saya jadi pegawai perubatan kerajaan. Empat tahun daripadanya di jabatan kecemasan Hospital Tampin, sepanjang musim COVID-19.',
      'Sekarang saya doktor am di Klinik Merdeka, Batu Berendam. Saya juga rawat pesakit di rumah, ada yang di penghujung hayat. Selalunya keluarga perlukan seseorang yang sudi datang, terangkan, dan tak tinggalkan mereka.',
      'Di luar klinik, saya menulis, membina perisian, dan berjalan melihat longkang dan simpang bersama kawan-kawan yang ambil berat tentang perkara yang sama.'],
-   projects='Apa yang saya bina', contact='Hubungi saya', contactp='Untuk lawatan ke rumah, soalan tentang tulisan saya, atau masalah di jalan anda. Kalau saya lambat balas, mungkin saya sedang bersama pesakit.', emg='Kalau kecemasan, hubungi 999.', call='Telefon', email='E-mel', follow='Ikuti saya',
+   cta='WhatsApp saya', cta2='Baca tulisan saya', projects='Apa yang saya bina', contact='Hubungi saya', contactp='Untuk lawatan ke rumah, soalan tentang tulisan saya, atau masalah di jalan anda. Kalau saya lambat balas, mungkin saya sedang bersama pesakit.', emg='Kalau kecemasan, hubungi 999.', call='Telefon', email='E-mel', follow='Ikuti saya',
    work=[('PANTAU Melaka','https://pantaumelaka.org','Sukarelawan yang periksa longkang, jalan, utiliti dan trafik di lapangan, tulis surat kepada agensi yang bertanggungjawab, dan siarkan jawapannya. Saya salah seorang daripada empat pengasas. Ia kumpulan kerja dalam Parti BERSAMA.'),
     ('BERSAMA Wiki','https://wiki.bersama.space','Ensiklopedia percuma tentang Parti BERSAMA Malaysia, orangnya dan dasarnya, supaya anda boleh semak sendiri. Saya jaga secara sukarela. Ini bukan laman rasmi parti.'),
     ('SiviDesk','https://sividesk.com','Perisian untuk kumpulan sivik. Ia terima aduan, bantu tulis surat, jejak jawapan dan paparkan hasilnya kepada umum. PANTAU sudah menggunakannya. Saya masih membinanya.')],
@@ -139,7 +139,7 @@ def home(l, posts, pub):
     so = ''.join(f'<a class="btn" href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SOCIAL)
     body = f'''{nav(l, tabs(l, {'en':'/','bm':'/bm/'}))}
 <main id="main">
-<header class="hero"><div class="wrap"><div><h1>{t['hero']}</h1><p class="lead">{t['lead']}</p></div><img class="face" src="/assets/blog-portrait.webp" width="640" height="640" alt="Dr Bryan Kek"></div></header>
+<header class="hero"><div class="wrap"><div><h1>{t['hero']}</h1><p class="lead">{t['lead']}</p><div class="links"><a class="btn y" href="{WA}" target="_blank" rel="noopener">{t['cta']}</a><a class="btn" href="#writing">{t['cta2']}</a></div></div><img class="face" src="/assets/blog-portrait.webp" width="640" height="640" alt="Dr Bryan Kek"></div></header>
 <section id="writing"><div class="wrap"><h2 class="h2">{t['latest']}</h2>{f'<ul class="list">{li}</ul>' if li else f'<p class="empty">{t["empty"]}</p>'}</div></section>
 <section id="published" style="padding-top:0"><div class="wrap"><h2 class="h2">{t['pub']}</h2><ul class="list">{pl}</ul></div></section>
 <section id="projects" style="padding-top:0"><div class="wrap"><h2 class="h2">{t['projects']}</h2><ul class="list">{wk}</ul></div></section>
