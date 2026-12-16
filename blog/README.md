@@ -9,6 +9,6 @@ This repository is public: keep unfinished drafts out of it, on every branch.
 3. Commit and push.
 
 Articles in other outlets are listed in `published.json`. The look is in `site.css`. `cards.py` draws a share picture for every page (needs `pip install pillow`).
-The 2026 campaign page is still at `/ms/`, `/en/` and `/cn/`, and uses `script.js`, `styles.css` and `content/`.
+The 2026 campaign pages are gone. `/en/`, `/cn/`, `/ms/` and `/jadual/` only forward to the blog. The media kit still uses `styles.css`, `content/` and `mediakit.md`.
 
 The home page is a feed: the newest article is open, and older ones open in full as the reader scrolls. Projects, about and contact follow it on the same page; `/about/` and `/bm/tentang/` only forward there.
