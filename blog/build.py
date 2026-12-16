@@ -7,7 +7,7 @@ One folder per article: blog/posts/<slug>/ with
   bm.md      the same in Malay (either language may be missing)
   art.jpg    (or art.png) the illustration, 1200 x 630 (optional; also the share picture)
 Every page also gets its own share picture with the title on it, drawn by cards.py into art/.
-The last paragraph is the note about the author. Links are written [words](https://...).
+Links are written [words](https://...).
 The build stops if a text still holds a [TANYA ...] gap.
 """
 import hashlib, html, json, re, shutil, sys
@@ -72,7 +72,7 @@ def load():
             t = f.read_text().strip()
             if re.search(r'\[TANYA', t): sys.exit(f'STOP: {f} still has a [TANYA ...] gap. Fill it before publishing.')
             b = [x.strip() for x in re.split(r'\n\s*\n', t)]
-            p[l] = dict(title=b[0].lstrip('# ').strip(), sum=b[1], body=b[2:-1], bio=b[-1], mins=max(1, round(len(t.split())/200)))
+            p[l] = dict(title=b[0].lstrip('# ').strip(), sum=b[1], body=b[2:], mins=max(1, round(len(t.split())/200)))
         posts.append(p)
     return sorted(posts, key=lambda p: (p['date'], p['slug']), reverse=True)
 def page(l, title, desc, path, body, kind='website', alt=None, extra='', img=''):
@@ -158,7 +158,7 @@ def article(p, l):
     body = f'''{nav(l, tabs(l, urls if len(urls)>1 else {'en':'/','bm':'/bm/'}))}
 <main id="main"><article>
 <header class="post-head"><div class="col"><h1>{e(a['title'])}</h1><div class="by"><img src="/assets/blog-portrait.webp" width="44" height="44" alt=""><div><b>Dr Bryan Kek</b><time datetime="{p['date']}">{day(p['date'],l)}</time>, {a['mins']} {t['read']}</div></div></div></header>
-{f'<div class="col"><img class="art" src="{p["art"]}" width="1200" height="630" alt=""></div>' if p['art'] else ''}<div class="col body">{ps}<p class="bio">{inline(a['bio'])}</p></div>
+{f'<div class="col"><img class="art" src="{p["art"]}" width="1200" height="630" alt=""></div>' if p['art'] else ''}<div class="col body">{ps}</div>
 <div class="col"><div class="share"><strong>{t['share']}</strong><a class="btn y" href="https://wa.me/?text={quote(a['title']+' '+url)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="https://www.facebook.com/sharer/sharer.php?u={quote(url, safe='')}" target="_blank" rel="noopener">Facebook</a><button class="btn" type="button" id="copy">{t['copy']}</button></div></div>
 </article></main>{foot(l)}
 <script>document.getElementById('copy').onclick=async function(){{try{{await navigator.clipboard.writeText({json.dumps(url)});this.textContent={json.dumps(t['copied'])}}}catch(x){{prompt('',{json.dumps(url)})}}}}</script>'''
