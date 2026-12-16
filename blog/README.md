@@ -1,0 +1,12 @@
+# The blog
+
+Live at https://dr.bryankek.my. Pushing to `master` publishes it.
+
+This repository is public: keep unfinished drafts out of it, on every branch.
+
+1. Put one folder per article in `blog/posts/`. The layout is explained at the top of `build.py`.
+2. Run `python3 blog/build.py`. It writes `index.html`, `bm/`, `writing/`, `tulisan/`, `art/`, `feed.xml` and `sitemap.xml`. Never edit those by hand.
+3. Commit and push.
+
+Articles in other outlets are listed in `published.json`. The look is in `site.css`.
+The 2026 campaign page is still at `/ms/`, `/en/` and `/cn/`, and uses `script.js`, `styles.css` and `content/`.
