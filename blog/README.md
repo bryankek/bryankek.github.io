@@ -10,3 +10,5 @@ This repository is public: keep unfinished drafts out of it, on every branch.
 
 Articles in other outlets are listed in `published.json`. The look is in `site.css`. `cards.py` draws a share picture for every page (needs `pip install pillow`).
 The 2026 campaign page is still at `/ms/`, `/en/` and `/cn/`, and uses `script.js`, `styles.css` and `content/`.
+
+The home page is a feed: the newest article is open, and older ones open in full as the reader scrolls. About, projects and contact are at `/about/` and `/bm/tentang/`.

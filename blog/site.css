@@ -39,10 +39,24 @@ section{padding:72px 0}
 .item:hover h3{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:4px;text-underline-offset:5px}
 .item p{margin:8px 0 0;max-width:620px}
 .item.small h3{font:700 18px/1.4 var(--sans)}
+.item.work{grid-template-columns:72px minmax(0,1fr)}.work img{width:72px;height:72px;border-radius:16px;display:block}.work .from{display:block;padding:2px 0 0}
 .has-art{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:24px;align-items:start}
 .has-art img{width:100%;height:auto;border-radius:12px;image-rendering:pixelated;display:block}
 .art{width:100%;height:auto;border-radius:20px;image-rendering:pixelated;display:block;margin-top:32px}
 img[src$='.jpg']{image-rendering:auto!important}
+.feed{padding:56px 0}
+.entry{padding:0 0 12px}.entry+.entry{border-top:8px solid var(--mist);padding-top:52px;margin-top:12px}
+.entry h2{font-size:38px;line-height:1.12;letter-spacing:-.01em}.entry h2 a{text-decoration:none}.entry h2 a:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:4px;text-underline-offset:5px}
+.entry .body h2{font-size:26px}
+.when{margin:12px 0 0;font-size:15px;font-weight:500;color:var(--muted)}
+.entry .art{margin-top:24px}.entry .body{padding-top:32px}
+.teaser{font-size:19px;padding:24px 0 40px;min-height:40vh}.teaser p{margin:0 0 20px}
+.feed .share{padding-bottom:40px}
+.end{margin:0;padding:36px 0 0;border-top:8px solid var(--mist);text-align:center;color:var(--muted);font-weight:500}
+.more a:not(.btn){display:block;border-top:1px solid var(--line);padding:24px 0;font:800 24px/1.25 var(--display);text-decoration:none}.more a:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:4px;text-underline-offset:5px}
+.more span{display:block;font:500 14px/1.6 var(--sans);color:var(--muted)}
+.more+p{margin:0;padding-bottom:64px}
+.about.top{padding-top:132px}.about .face{max-width:180px;border-width:6px;margin-bottom:28px}
 .empty{margin:24px 0 0;color:var(--muted)}
 .about{background:var(--navy);color:#fff}
 .about .h2{color:#fff}
@@ -93,9 +107,12 @@ footer p{margin:0;flex-basis:100%}
 .hero h1{font-size:36px}.face{max-width:168px;border-width:5px;grid-row:1}
 section{padding:52px 0}.h2{font-size:28px}
 .item{grid-template-columns:minmax(0,1fr);gap:4px;padding:20px 0}.item h3{font-size:21px}.item time,.item .from{padding:0}
+.item.work{grid-template-columns:56px minmax(0,1fr);gap:16px}.work img{width:56px;height:56px;border-radius:13px}
 .has-art{grid-template-columns:minmax(0,1fr);gap:12px}.has-art img{order:-1}.art{margin-top:24px;border-radius:14px}
 .about .wrap{grid-template-columns:minmax(0,1fr);gap:32px}
 .reach{grid-template-columns:minmax(0,1fr);gap:16px}.reach a{font-size:23px}
+.feed{padding:40px 0}.entry h2{font-size:30px}.entry+.entry{padding-top:40px}.entry .body{padding-top:24px}.teaser{font-size:18px}.about.top{padding-top:108px}.about .face{max-width:120px;margin-bottom:20px}
+.hero .face{max-width:120px}.hero{padding-bottom:36px}
 .post-head{padding:104px 0 32px;border-bottom-left-radius:44px}.post-head h1{font-size:32px}
 .by .tabs{margin-left:0}.body{font-size:18px;padding-top:32px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.btn{transition:background .15s,transform .1s}}

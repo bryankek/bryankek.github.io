@@ -3,6 +3,7 @@
 Usage: add_post.py article.json slug POSTS_DIR TEXT_ID [picture.jpg]
 TEXT_ID is the fingerprint of the final text. If the text has changed since, this stops."""
 import base64, hashlib, io, json, re, sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 PARTS = ['title_en', 'summary_en', 'en', 'title_bm', 'summary_bm', 'bm', 'sources', 'links_en', 'links_bm', 'art']
 d = json.load(open(sys.argv[1])); d = d.get('data', d); slug = sys.argv[2]; out = Path(sys.argv[3])/slug
@@ -25,7 +26,9 @@ for l in ('en', 'bm'):
         t = t.replace(w, f'\0{len(marks)}\0', 1); marks.append(f'[{w}]({u})')
     t = re.sub('\0(\\d+)\0', lambda m: marks[int(m[1])], t)
     (out/f'{l}.md').write_text(f"# {d['title_'+l]}\n\n{d['summary_'+l]}\n\n{t.strip()}\n")
-(out/'meta.json').write_text(json.dumps({'date': d['written']}, ensure_ascii=False, indent=1)+'\n')
+# A new article is dated the day it goes up. A new version of an old one keeps its date and its place.
+now = datetime.now(timezone(timedelta(hours=8))); m = out/'meta.json'
+if not m.exists(): m.write_text(json.dumps({'date': f'{now:%Y-%m-%d}', 'at': f'{now:%Y-%m-%dT%H:%M}'}, indent=1)+'\n')
 if len(sys.argv) > 5:
     from PIL import Image
     Image.open(sys.argv[5]).convert('RGB').resize((1200, 630), Image.LANCZOS).save(out/'art.jpg', quality=88)
