@@ -78,10 +78,6 @@ footer p{margin:0;flex-basis:100%}
 .body a{font-weight:600;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:4px}
 .body a:hover{background:#fff6cf}
 .bio{font-size:16px;line-height:1.6;color:var(--muted);border-top:4px solid var(--yellow);padding-top:20px;margin-top:40px!important}
-.src{background:var(--mist);border:1px solid var(--mist-line);border-radius:20px;padding:22px 24px;margin:8px 0 28px}
-.src h2{font-size:20px}
-.src ul{margin:10px 0 0;padding-left:20px}
-.src li{margin:6px 0;overflow-wrap:anywhere}
 .share{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-bottom:64px}
 .share strong{flex-basis:100%;color:var(--navy)}
 @media(max-width:760px){

@@ -2,12 +2,12 @@
 """Builds the blog from blog/posts into plain HTML. Run: python3 blog/build.py
 
 One folder per article: blog/posts/<slug>/ with
-  meta.json  {"date": "2026-12-16", "sources": [["The Star, 15 Dec 2026", "https://..."]]}
+  meta.json  {"date": "2026-12-16"}
   en.md      first line "# Title", second block = one-line summary, then the article
   bm.md      the same in Malay (either language may be missing)
   art.jpg    (or art.png) the illustration, 1200 x 630 (optional; also the share picture)
 The last paragraph is the note about the author. Links are written [words](https://...).
-The build stops if a draft still holds a [TANYA ...] gap.
+The build stops if a text still holds a [TANYA ...] gap.
 """
 import html, json, re, shutil, sys
 from datetime import date
@@ -25,13 +25,13 @@ T = {
    lead='I look after patients at a clinic in Batu Berendam and in their homes. I write about health, our streets, and the people who run things.',
    latest='Latest', empty='The first articles are on their way.', pub='Published elsewhere', aboutp='I am a general practitioner at Klinik Merdeka. Before that I spent six years as a government medical officer. Much of my work now is caring for people at home, some of them near the end of life.',
    disc='I stood for Parti BERSAMA in Kesidang in the 2026 Melaka state election, and I helped to start PANTAU Melaka, a volunteer group that studies public infrastructure. Please read me with that in mind.',
-   sources='Sources', share='Share this', copy='Copy link', copied='Link copied', read='min read', old='2026 campaign page', kit='Media kit', skip='Skip to content',
+   share='Share this', copy='Copy link', copied='Link copied', read='min read', old='2026 campaign page', kit='Media kit', skip='Skip to content',
    cv=[('2022 to now','General practitioner','Klinik Merdeka, Batu Berendam'),('2024 to 2025','Private practitioner representative','Malaysian Medical Association, Melaka branch'),('2016 to 2022','Medical officer','Ministry of Health Malaysia'),('2010 to 2015','Doctor of Medicine','Universiti Malaysia Sabah')]),
  'bm': dict(writing='Tulisan', about='Tentang saya', hero='Doktor di Melaka. Saya tulis tentang apa yang sakit, dan apa yang mungkin boleh bantu.',
    lead='Saya rawat pesakit di klinik di Batu Berendam dan di rumah mereka. Saya tulis tentang kesihatan, jalan di depan rumah kita, dan orang yang mentadbir.',
    latest='Terbaru', empty='Tulisan pertama akan menyusul.', pub='Disiarkan di tempat lain', aboutp='Saya doktor am di Klinik Merdeka. Sebelum itu, enam tahun saya pegawai perubatan kerajaan. Sekarang banyak kerja saya menjaga pesakit di rumah, ada yang di penghujung hayat.',
    disc='Saya bertanding untuk Parti BERSAMA di Kesidang dalam PRN Melaka 2026, dan turut mengasaskan PANTAU Melaka, kumpulan sukarela yang mengkaji infrastruktur awam. Bacalah tulisan saya dengan mengambil kira perkara itu.',
-   sources='Sumber', share='Kongsi', copy='Salin pautan', copied='Pautan disalin', read='minit bacaan', old='Laman kempen 2026', kit='Kit media', skip='Terus ke kandungan',
+   share='Kongsi', copy='Salin pautan', copied='Pautan disalin', read='minit bacaan', old='Laman kempen 2026', kit='Kit media', skip='Terus ke kandungan',
    cv=[('2022 hingga kini','Doktor am','Klinik Merdeka, Batu Berendam'),('2024 hingga 2025','Wakil pengamal perubatan swasta','Persatuan Perubatan Malaysia, cawangan Melaka'),('2016 hingga 2022','Pegawai perubatan','Kementerian Kesihatan Malaysia'),('2010 hingga 2015','Doktor Perubatan','Universiti Malaysia Sabah')]),
 }
 SOCIAL = [('Facebook','https://www.facebook.com/drbryankek/'),('Instagram','https://www.instagram.com/drbryankek/'),('Threads','https://www.threads.com/@drbryankek'),('TikTok','https://www.tiktok.com/@drbryankek'),('X','https://x.com/drbryankek'),('Email','mailto:drbryankek@gmail.com')]
@@ -120,15 +120,13 @@ def article(p, l):
     t, a = T[l], p[l]; path = f"/{DIR[l]}/{p['slug']}/"; url = SITE + path
     urls = {k: f"/{DIR[k]}/{p['slug']}/" for k in DIR if k in p}
     ps = ''.join(f'<h2>{e(x[3:])}</h2>' if x.startswith('## ') else f'<p>{inline(x)}</p>' for x in a['body'])
-    src = ''.join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a></li>' for n, u in p.get('sources', []))
     from urllib.parse import quote
     ld = json.dumps({'@context':'https://schema.org','@type':'Article','headline':a['title'],'datePublished':p['date'],'inLanguage':HL[l],'author':{'@type':'Person','name':'Dr Bryan Kek','url':SITE},'mainEntityOfPage':url}, ensure_ascii=False).replace('<','\\u003c')
     body = f'''{nav(l, tabs(l, urls if len(urls)>1 else {'en':'/','bm':'/bm/'}))}
 <main id="main"><article>
 <header class="post-head"><div class="col"><h1>{e(a['title'])}</h1><div class="by"><img src="/assets/blog-portrait.webp" width="44" height="44" alt=""><div><b>Dr Bryan Kek</b><time datetime="{p['date']}">{day(p['date'],l)}</time>, {a['mins']} {t['read']}</div></div></div></header>
 {f'<div class="col"><img class="art" src="{p["art"]}" width="1200" height="630" alt=""></div>' if p['art'] else ''}<div class="col body">{ps}<p class="bio">{inline(a['bio'])}</p></div>
-<div class="col">{f'<div class="src"><h2>{t["sources"]}</h2><ul>{src}</ul></div>' if src else ''}
-<div class="share"><strong>{t['share']}</strong><a class="btn y" href="https://wa.me/?text={quote(a['title']+' '+url)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="https://www.facebook.com/sharer/sharer.php?u={quote(url, safe='')}" target="_blank" rel="noopener">Facebook</a><button class="btn" type="button" id="copy">{t['copy']}</button></div></div>
+<div class="col"><div class="share"><strong>{t['share']}</strong><a class="btn y" href="https://wa.me/?text={quote(a['title']+' '+url)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="https://www.facebook.com/sharer/sharer.php?u={quote(url, safe='')}" target="_blank" rel="noopener">Facebook</a><button class="btn" type="button" id="copy">{t['copy']}</button></div></div>
 </article></main>{foot(l)}
 <script>document.getElementById('copy').onclick=async function(){{try{{await navigator.clipboard.writeText({json.dumps(url)});this.textContent={json.dumps(t['copied'])}}}catch(x){{prompt('',{json.dumps(url)})}}}}</script>'''
     return page(l, f"{a['title']} | Dr Bryan Kek", a['sum'], path, body, 'article', urls, f'\n<script type="application/ld+json">{ld}</script>', p['art'])
