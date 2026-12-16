@@ -10,8 +10,8 @@ a{color:var(--navy)}
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:#fff;padding:8px 14px;z-index:9}
 
-.nav-hold{position:sticky;top:0;z-index:5;padding:12px 16px 0;margin-bottom:-74px}
-.nav{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:22px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px 10px 18px;box-shadow:0 8px 24px rgba(32,32,112,.08);min-height:62px}
+.nav-hold{position:sticky;top:0;z-index:5;height:0;padding:0 16px}
+.nav{position:relative;top:12px;max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:22px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px 10px 18px;box-shadow:0 8px 24px rgba(32,32,112,.08);min-height:62px}
 .name{font:900 21px/1 var(--display);color:var(--navy);text-decoration:none;margin-right:auto;white-space:nowrap}
 .name span{color:var(--ink)}
 .name i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--yellow);margin-left:3px}
