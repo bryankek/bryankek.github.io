@@ -1,0 +1,16 @@
+# Dr Bryan Kek
+
+> The blog of Dr Bryan Kek, a general practitioner at Klinik Merdeka in Batu Berendam, Melaka, Malaysia. He writes in English and Malay about health care, care at home, streets and public services, and the people who run them.
+
+He stood for Parti BERSAMA in Kesidang in the 2026 Melaka state election and helped to start PANTAU Melaka, a volunteer group that studies public infrastructure. The articles are opinion, with links to their sources. They are not medical advice.
+
+## Articles
+- [All articles in English, full text](https://dr.bryankek.my/writing/all.md)
+- [Semua tulisan dalam Bahasa Melayu, teks penuh](https://dr.bryankek.my/tulisan/all.md)
+- [List of articles in English](https://dr.bryankek.my/writing/)
+- [Senarai tulisan dalam Bahasa Melayu](https://dr.bryankek.my/tulisan/)
+- [RSS feed](https://dr.bryankek.my/feed.xml)
+
+## About
+- [About Dr Bryan Kek](https://dr.bryankek.my/#about)
+- [Contact](https://dr.bryankek.my/#contact)

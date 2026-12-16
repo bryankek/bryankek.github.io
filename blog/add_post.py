@@ -29,6 +29,7 @@ for l in ('en', 'bm'):
 # A new article is dated the day it goes up. A new version of an old one keeps its date and its place.
 now = datetime.now(timezone(timedelta(hours=8))); m = out/'meta.json'
 if not m.exists(): m.write_text(json.dumps({'date': f'{now:%Y-%m-%d}', 'at': f'{now:%Y-%m-%dT%H:%M}'}, indent=1)+'\n')
+else: old = json.loads(m.read_text()); m.write_text(json.dumps({**old, 'updated': f'{now:%Y-%m-%dT%H:%M}'}, ensure_ascii=False, indent=1)+'\n')
 if len(sys.argv) > 5:
     from PIL import Image
     Image.open(sys.argv[5]).convert('RGB').resize((1200, 630), Image.LANCZOS).save(out/'art.jpg', quality=88)

@@ -1,0 +1,143 @@
+# Dr Bryan Kek | Doctor in Melaka, writing on health and public life
+
+Every article by Dr Bryan Kek, a general practitioner in Melaka, newest first.
+
+## One more ringgit in sales, and the bill is twenty
+
+16 December 2026. https://dr.bryankek.my/writing/tng-fee/
+
+> The new Touch 'n Go fee is small. The line where it begins is the problem, and it can be fixed before it starts.
+
+A stall sells nasi lemak from six in the morning. Suppose it takes RM4,000 in a month through its Touch 'n Go QR code. From January, the fee for that month is nothing.
+
+The next month it takes RM4,001. The fee is RM20.
+
+One more ringgit in sales, twenty ringgit to pay. When I saw that sum I wanted to write about it, because it is a small thing that tells us something about how rules are made.
+
+The background is this. TNG Digital announced on 10 December that its free period for traders ends on 31 December. From 1 January 2027 it will take 0.5 per cent of payments made through its merchant QR codes. Traders who receive RM4,000 or less a month that way will get the money back by the 20th of the following month. Those above the line pay on everything, including the first RM4,000.
+
+Traders are upset. A photo of a shop notice saying "cash only from 1 January" has been going around, although nobody has confirmed which shop it is or why.
+
+The company should be heard properly. It says [more than 60 per cent of its traders](https://www.thestar.com.my/news/nation/2026/12/12/over-60-of-traders-will-not-be-affected-says-tng-digital) are under the line and will not lose anything. Customers may not be charged extra. Transfers between friends stay free, and approved charities and places of worship are exempt. Running a payment system costs money, and the free period was always described as a waiver. I do not think it is wrong for a company to charge for a service.
+
+And 0.5 per cent is not a monster. On a RM10 plate of rice it is five sen.
+
+So what is bothering people? I think there are two things.
+
+The first is the cliff. In medicine we worry about sudden lines. If a small change in the patient makes a big change in the dose, somebody will get hurt, so we go up slowly. This fee does the opposite. A trader near the line has a reason to say, "Sorry, cash today," in the last week of the month. That is bad for him, bad for the customer, and bad for the company.
+
+The second is a promise. In September 2023, [Bank Negara said micro and small businesses would not be charged](https://www.malaysiakini.com/news/916269-mca-youth-wants-bank-negara-to-clarify-tngs-new-merchant-discount-rate-policy) for accepting DuitNow QR. MCA Youth has asked whether that still holds. [Lim Guan Eng of DAP](https://www.malaymail.com/news/malaysia/2026/12/16/guan-eng-urges-bank-negara-to-protect-hawkers-from-tngs-new-05pc-mdr/247375) wants the free line raised to RM500,000 a year. The [Chinese chambers of commerce](https://www.nst.com.my/news/nation/2026/12/1599864/business-group-seeks-deferment-tngs-new-transaction-fee) want a delay, steps in the rate and a monthly cap. The consumer group [FOMCA worries](https://www.bharian.com.my/berita/nasional/2026/12/1755228/caj-duitnow-qr-05-peratus-fomca-bimbang-peniaga-naikkan-harga-barang) that some traders will quietly raise prices, and then even people who pay cash will pay more. When voices this different ask the same question, it deserves a clear answer. I have not found a reply from Bank Negara in the reports up to 16 December.
+
+RM4,000 a month sounds like a lot until you divide it. For a stall open 26 days, it is about RM154 a day, before rice, gas, rent and the helper's wage. I would guess that many hawkers in Melaka pass that on a good weekend.
+
+My suggestion is simple. Charge only the part above RM4,000. The stall with RM4,001 then pays half a sen, and the one with RM10,000 pays RM30 where it would have paid RM50. Take the fee off and give no rebate later, so that a small trader does not have to lend the company money for weeks. And let Bank Negara say before 1 January whether its 2023 promise still stands, and for whom.
+
+Then publish the numbers in June. How many traders paid, how many left, and whether prices moved. If few left, the company was right and we can all stop worrying.
+
+I run a small clinic, so I am not a neutral party when it comes to fees on small businesses. Please read me with that in mind.
+
+If you sell things, look at last month's total on the app tonight, so you know which side of the line you are on. Ask your bank what its own QR code costs before you throw anything away.
+
+And if you are only buying breakfast, keep some small notes in your pocket for the next few weeks. If the makcik asks for cash, please do not argue with her. She did not make this rule.
+
+## What I will look for in Melaka's Budget on 23 December
+
+16 December 2026. https://dr.bryankek.my/writing/melaka-budget/
+
+> Five questions I will ask when the state tables its 2027 Budget.
+
+Our Chief Minister has asked us to wait. On 23 December he will table Melaka's 2027 Budget, and he promises good news. He will not say what it is yet, [Berita Harian](https://www.bharian.com.my/berita/nasional/2026/11/1736856/rauf-simpan-buah-tangan-rakyat-melaka-23-disember) reported. That is why I am writing now, before the day and not after it.
+
+I hope it is good. A Budget belongs to everyone, including those who did not vote for him. So I will clap for what is good and ask about what is missing.
+
+When a patient brings me a long list of medicines, I do not count the tablets. I ask what each one is for, and whether he is getting better. I will read this Budget the same way. Here are my five questions.
+
+One. How much is for maintenance? A new project gets a ribbon. A cleaned drain gets nothing, until it rains. Last week [43 people in Alor Gajah](https://www.bernama.com/en/general/news.php?id=2646255) had to leave their homes because of floods. Show us the maintenance money for drains, by district.
+
+Two. Which abandoned projects will be finished? [The state has announced a special team](https://www.melakahariini.my/melaka-tubuh-pasukan-khas-tangani-projek-terbengkalai/) to find out why projects failed. Good. Give it a deadline, and publish the list with the cost and the reason for each one.
+
+Three. What is there for the old and the sick at home? The proposed [RM875 million hospital with 400 beds](https://www.melakahariini.my/melaka-berpotensi-miliki-hospital-pakar-kardiologi-neurologi/) is for the federal government to approve, and it will take years. What can the state do next year for a bedridden person and the family caring for her?
+
+Four. When I make a complaint, can I follow it? A number, a date, and the name of the department. It costs very little, and it would change how people feel about government.
+
+Five. What happened to last year's promises? Print two columns. What we said in 2026, and what we did. I would trust a government more if it told me honestly about the second column.
+
+A cash gift is welcome when prices are high. I will not look down on it. But the money is spent by February. A working drain is still there in December.
+
+To the Chief Minister, I wish you well on the 23rd. A good Budget for you is a good year for my patients.
+
+To everyone else, do not only read the headline. Find one promise that affects your street. Write it down. Then ask about it in June.
+
+## Before we argue about allowances, ask the doctors why they left
+
+16 December 2026. https://dr.bryankek.my/writing/doctors-leaving/
+
+> 4,126 medical officers have resigned since 2023. Somebody should ask each of them why.
+
+If 4,126 patients walked out of a hospital before finishing treatment, what is the first thing we would ask them?
+
+We would ask why.
+
+Between 2023 and 2026, 4,126 medical officers resigned from the Ministry of Health. The number comes from the Health Minister's reply to Parliament, which [CodeBlue reported on 11 December](https://codeblue.galencentre.org/2026/12/over-4100-medical-officers-quit-from-2023-to-2026-dzulkefly/). That reply is why I am writing this. When he was asked about burnout and workload, he said the ministry does not have specific data.
+
+I was a government medical officer for about six years. Then I left. Every doctor who leaves has a reason, and they are not all the same. That is exactly why somebody should ask each one of us, and write the answer down.
+
+This week the argument is about money. A senior ministry official told a parliamentary committee that medical officers already receive one of the highest allowances in the civil service, [RM2,250 a month](https://codeblue.galencentre.org/2026/12/dont-compare-doctors-with-other-civil-servants-mma/), compared with RM900 for an administrative and diplomatic officer. The Malaysian Medical Association replied that the two jobs cannot be compared, because of the hours, the training and the decisions about life and death.
+
+Both have a point. I have no reason to doubt the official's figures, and every ringgit comes from taxpayers. Teachers, nurses and clerks are tired too. But an allowance table tells us what a doctor is paid. It does not tell us why he left.
+
+Look at the number again. Of those who resigned, 2,572 were on contract. The other 1,554 already had the permanent post that everybody was fighting for, and they still went. So a permanent post matters, but it cannot be the whole cure.
+
+I should be fair to the ministry. In the same years it made more than 18,000 permanent appointments. Next year's Budget has [more than 9,000 permanent posts](https://codeblue.galencentre.org/2026/12/annus-horribilis-for-moh-recapping-malaysian-health-care-in-2026/) for contract doctors, and the minister says the exercise will [finish by October 2027](https://www.nst.com.my/news/nation/2026/12/1594025/dzulkefly-says-contract-doctors-permanent-absorption-be-completed). That is real work, and I welcome it.
+
+But when a patient is bleeding, we do not only hang up more blood. We look for where he is bleeding from.
+
+You can see the effect without a medical degree. More than one in five medical officer posts in the ministry's hospitals is empty. In July 2025 the Melaka government said our state was [short of about 30 medical officers](https://www.utusan.com.my/nasional/2025/07/melaka-kekurangan-lebih-1000-jururawat-30-pegawai-perubatan/) and more than 1,000 nurses. I have not found a newer figure, and that is part of the problem. For you it means a longer queue, a later appointment, and a tired young doctor who has not eaten since morning.
+
+So here is a treatment plan, and it is cheap.
+
+From January, interview every doctor who resigns. Ask about hours, pay, posting, family, training, and how they were treated by their seniors. Let someone outside the hospital do it, so that they can speak freely. Do the same for nurses.
+
+Publish the results every three months, state by state, with no names. Then each state health director picks the top reason in his state, says what he will change, and gives a date.
+
+We will know it worked if fewer doctors resign in 2028 than in 2026, and if the empty posts fall below one in ten.
+
+Some answers will be about money. Some, I suspect, will cost nothing. A roster given early. Leave that is approved. A senior who does not shout.
+
+Those of us outside can carry some weight too. Private clinics can look after more patients with stable blood pressure and diabetes, if there is a proper and lasting partnership. I run such a clinic, so judge that suggestion with care.
+
+To those who stayed, and who are on call tonight in Melaka, thank you. If you see one of them this week, say it. Then ask how they are, and wait for the answer.
+
+## A plan for old age should answer the phone at two in the morning
+
+16 December 2026. https://dr.bryankek.my/writing/ageing-palliative/
+
+> A national plan for ageing is here. Who will come when a parent is in pain at home at night?
+
+It is two in the morning. Your mother is in bed at home and she is in pain. She has told you she does not want to go back to the hospital. Who do you call?
+
+I ask families this question, and most of them go quiet.
+
+I am asking it now because this week the government launched the National Ageing Blueprint, a plan that runs to 2045. [The Sun](https://thesun.my/news/malaysia-news/people-issues/4000-bedridden-older-people-to-receive-community-healthcare-services-next-year/) and [Malay Mail](https://www.malaymail.com/news/malaysia/2026/12/10/malaysia-set-to-become-an-aged-nation-by-2048-what-the-white-paper-means-for-you/246498) have reported what is in it. I read the reports hoping to find an answer to that phone call. There is a good part of one.
+
+Next year the government wants [4,000 bedridden older people](https://thesun.my/news/malaysia-news/people-issues/4000-bedridden-older-people-to-receive-community-healthcare-services-next-year/) to receive health care in the community. It wants 6 per cent more people in the Home Help programme. It will train carers in home care and palliative care. One of the targets is that [at least 70 per cent of people](https://www.malaymail.com/news/malaysia/2026/12/10/malaysia-set-to-become-an-aged-nation-by-2048-what-the-white-paper-means-for-you/246498) can get palliative care in their community, with faster referral. Palliative care means looking after comfort, pain and the family when an illness cannot be cured.
+
+The Economy Minister also said something I was glad to hear. Families should not have to cut their hours or leave their jobs because there is nobody to look after a parent. Good and affordable care, he said, gives them the choice to carry on working.
+
+I agree with him. I have sat in those living rooms. The daughter who resigned is not in any hospital statistic. She is just tired.
+
+So I support this plan. I also have three questions, and I ask them from Melaka.
+
+First, where? New one-stop care centres will be tested in Penang and Sarawak. I understand that a pilot has to start somewhere. But a bedridden man in Alor Gajah or Jasin is also getting older this year. How many of the 4,000 places are for Melaka, and how does a family apply?
+
+Second, when? Care from nine to five is very useful. Pain does not keep office hours. Will there be a number to call at night, and a person who can come, or at least a nurse who can guide the family on the phone?
+
+Third, how will we know? The government says progress will be reported [every six months](https://www.malaymail.com/news/malaysia/2026/12/10/malaysia-set-to-become-an-aged-nation-by-2048-what-the-white-paper-means-for-you/246498) to a council chaired by the Prime Minister. Good. Please let the public read it too.
+
+I must tell you my interest here. I run a paid house-call and home palliative care service in Melaka. If the government does this well, some families will not need me. I would be happy with that. No family should depend on whether one doctor is free tonight. Hospital teams and hospices have done this work for years, with few people and little thanks. They should be the first to get help from this plan.
+
+What would be a good start? By the end of March, let the Melaka health department publish one page. Which home care teams cover which district. Who can be referred, and by whom. What number to ring after office hours. If the answer for a district is "nobody yet", write that. Then we know where to send help, and GPs and volunteers can be asked to fill the gap.
+
+Count two things after that. How many days a family waits between referral and the first visit. And how many patients who wished to stay at home were able to.
+
+You do not have to wait for 2045. Tonight, ask your parents one question. If you were very ill, where would you like to be, and who would you want beside you? Write down what they say. It is never too early to ask. Their answer is the plan that matters most.
