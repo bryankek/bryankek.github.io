@@ -6,12 +6,14 @@ One folder per article: blog/posts/<slug>/ with
   en.md      first line "# Title", second block = one-line summary, then the article
   bm.md      the same in Malay (either language may be missing)
   art.jpg    (or art.png) the illustration, 1200 x 630 (optional; also the share picture)
+Every page also gets its own share picture with the title on it, drawn by cards.py into art/.
 The last paragraph is the note about the author. Links are written [words](https://...).
 The build stops if a text still holds a [TANYA ...] gap.
 """
-import html, json, re, shutil, sys
+import hashlib, html, json, re, shutil, sys
 from datetime import date
 from pathlib import Path
+from cards import card
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(sys.argv[sys.argv.index('--out')+1]) if '--out' in sys.argv else ROOT
 POSTS = Path(sys.argv[sys.argv.index('--posts')+1]) if '--posts' in sys.argv else ROOT/'blog'/'posts'
@@ -23,18 +25,33 @@ EMON = 'January February March April May June July August September October Nove
 T = {
  'en': dict(writing='Writing', about='About', hero='A doctor in Melaka, writing about what hurts and what might help.',
    lead='I look after patients at a clinic in Batu Berendam and in their homes. I write about health, our streets, and the people who run things.',
-   latest='Latest', empty='The first articles are on their way.', pub='Published elsewhere', aboutp='I am a general practitioner at Klinik Merdeka. Before that I spent six years as a government medical officer. Much of my work now is caring for people at home, some of them near the end of life.',
+   latest='Latest', empty='The first articles are on their way.', pub='Published elsewhere', bio=['I grew up in Bandar Hilir and Kesidang, went to Malacca High School, and studied medicine at Universiti Malaysia Sabah.',
+     'I spent six years as a government medical officer. Four of them were in the emergency department at Hospital Tampin, through the COVID-19 years.',
+     'Today I am a general practitioner at Klinik Merdeka in Batu Berendam. I also see patients at home, some of them near the end of life. Often what a family needs is somebody who will come, explain, and stay.',
+     'Outside the clinic I write, build software, and walk around looking at drains and junctions with friends who care about the same things.'],
+   projects='What I am building', contact='Contact', contactp='For a house call, a question about something I wrote, or a problem on your street. If I am slow to reply, I am probably with a patient.', emg='In an emergency, call 999.', call='Call', email='Email', follow='Follow',
+   work=[('PANTAU Melaka','https://pantaumelaka.org','Volunteers who check drains, roads, utilities and traffic on site, write to the agency in charge, and publish the reply. I am one of four founders. It is a working group within Parti BERSAMA.'),
+    ('BERSAMA Wiki','https://wiki.bersama.space/en','A free encyclopedia on Parti BERSAMA Malaysia, its people and its policies, so you can check for yourself. I keep it as a volunteer. It is not the official party site.'),
+    ('SiviDesk','https://sividesk.com','Software for civic groups. It takes in a complaint, helps write the letter, tracks the reply and puts the result on a public page. PANTAU already runs on it. I am still building it.')],
    disc='I stood for Parti BERSAMA in Kesidang in the 2026 Melaka state election, and I helped to start PANTAU Melaka, a volunteer group that studies public infrastructure. Please read me with that in mind.',
    share='Share this', copy='Copy link', copied='Link copied', read='min read', old='2026 campaign page', kit='Media kit', skip='Skip to content',
    cv=[('2022 to now','General practitioner','Klinik Merdeka, Batu Berendam'),('2024 to 2025','Private practitioner representative','Malaysian Medical Association, Melaka branch'),('2016 to 2022','Medical officer','Ministry of Health Malaysia'),('2010 to 2015','Doctor of Medicine','Universiti Malaysia Sabah')]),
  'bm': dict(writing='Tulisan', about='Tentang saya', hero='Doktor di Melaka. Saya tulis tentang apa yang sakit, dan apa yang mungkin boleh bantu.',
    lead='Saya rawat pesakit di klinik di Batu Berendam dan di rumah mereka. Saya tulis tentang kesihatan, jalan di depan rumah kita, dan orang yang mentadbir.',
-   latest='Terbaru', empty='Tulisan pertama akan menyusul.', pub='Disiarkan di tempat lain', aboutp='Saya doktor am di Klinik Merdeka. Sebelum itu, enam tahun saya pegawai perubatan kerajaan. Sekarang banyak kerja saya menjaga pesakit di rumah, ada yang di penghujung hayat.',
+   latest='Terbaru', empty='Tulisan pertama akan menyusul.', pub='Disiarkan di tempat lain', bio=['Saya membesar di Bandar Hilir dan Kesidang, bersekolah di Malacca High School, dan belajar perubatan di Universiti Malaysia Sabah.',
+     'Enam tahun saya jadi pegawai perubatan kerajaan. Empat tahun daripadanya di jabatan kecemasan Hospital Tampin, sepanjang musim COVID-19.',
+     'Sekarang saya doktor am di Klinik Merdeka, Batu Berendam. Saya juga rawat pesakit di rumah, ada yang di penghujung hayat. Selalunya keluarga perlukan seseorang yang sudi datang, terangkan, dan tak tinggalkan mereka.',
+     'Di luar klinik, saya menulis, membina perisian, dan berjalan melihat longkang dan simpang bersama kawan-kawan yang ambil berat tentang perkara yang sama.'],
+   projects='Apa yang saya bina', contact='Hubungi saya', contactp='Untuk lawatan ke rumah, soalan tentang tulisan saya, atau masalah di jalan anda. Kalau saya lambat balas, mungkin saya sedang bersama pesakit.', emg='Kalau kecemasan, hubungi 999.', call='Telefon', email='E-mel', follow='Ikuti saya',
+   work=[('PANTAU Melaka','https://pantaumelaka.org','Sukarelawan yang periksa longkang, jalan, utiliti dan trafik di lapangan, tulis surat kepada agensi yang bertanggungjawab, dan siarkan jawapannya. Saya salah seorang daripada empat pengasas. Ia kumpulan kerja dalam Parti BERSAMA.'),
+    ('BERSAMA Wiki','https://wiki.bersama.space','Ensiklopedia percuma tentang Parti BERSAMA Malaysia, orangnya dan dasarnya, supaya anda boleh semak sendiri. Saya jaga secara sukarela. Ini bukan laman rasmi parti.'),
+    ('SiviDesk','https://sividesk.com','Perisian untuk kumpulan sivik. Ia terima aduan, bantu tulis surat, jejak jawapan dan paparkan hasilnya kepada umum. PANTAU sudah menggunakannya. Saya masih membinanya.')],
    disc='Saya bertanding untuk Parti BERSAMA di Kesidang dalam PRN Melaka 2026, dan turut mengasaskan PANTAU Melaka, kumpulan sukarela yang mengkaji infrastruktur awam. Bacalah tulisan saya dengan mengambil kira perkara itu.',
    share='Kongsi', copy='Salin pautan', copied='Pautan disalin', read='minit bacaan', old='Laman kempen 2026', kit='Kit media', skip='Terus ke kandungan',
    cv=[('2022 hingga kini','Doktor am','Klinik Merdeka, Batu Berendam'),('2024 hingga 2025','Wakil pengamal perubatan swasta','Persatuan Perubatan Malaysia, cawangan Melaka'),('2016 hingga 2022','Pegawai perubatan','Kementerian Kesihatan Malaysia'),('2010 hingga 2015','Doktor Perubatan','Universiti Malaysia Sabah')]),
 }
-SOCIAL = [('Facebook','https://www.facebook.com/drbryankek/'),('Instagram','https://www.instagram.com/drbryankek/'),('Threads','https://www.threads.com/@drbryankek'),('TikTok','https://www.tiktok.com/@drbryankek'),('X','https://x.com/drbryankek'),('Email','mailto:drbryankek@gmail.com')]
+SOCIAL = [('Facebook','https://www.facebook.com/drbryankek/'),('Instagram','https://www.instagram.com/drbryankek/'),('Threads','https://www.threads.com/@drbryankek'),('TikTok','https://www.tiktok.com/@drbryankek'),('X','https://x.com/drbryankek')]
+PHONE, MAIL = '016-880 4697', 'dr.bryankek@gmail.com'; WA, TEL = 'https://wa.me/60168804697', 'tel:+60168804697'
 e = html.escape
 def day(d, l): d = date.fromisoformat(d); return f"{d.day} {(BMON if l=='bm' else EMON)[d.month-1]} {d.year}"
 def inline(t):
@@ -74,11 +91,16 @@ def page(l, title, desc, path, body, kind='website', alt=None, extra='', img='')
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{SITE}{path}">
-<meta property="og:image" content="{SITE}{img or '/assets/blog-og.png'}">
+<meta property="og:image" content="{SITE}{img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(title)}">
+<meta property="og:locale" content="{'en_MY' if l=='en' else 'ms_MY'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#e8f6fd">
-<link rel="icon" href="/assets/favicon.ico">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="/assets/blog-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/blog-icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/assets/blog-icon-180.png">
 <link rel="alternate" type="application/rss+xml" title="Dr Bryan Kek" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
@@ -93,29 +115,40 @@ def page(l, title, desc, path, body, kind='website', alt=None, extra='', img='')
 def nav(l, tabs):
     home = '/' if l == 'en' else '/bm/'
     return f'''<div class="nav-hold"><nav class="nav"><a class="name" href="{home}"><span>Dr Bryan</span> Kek<i></i></a>
-<a class="l" href="{home}#writing">{T[l]['writing']}</a><a class="l" href="{home}#about">{T[l]['about']}</a>
+<a class="l" href="{home}#writing">{T[l]['writing']}</a><a class="l" href="{home}#projects">{T[l]['projects']}</a><a class="l" href="{home}#about">{T[l]['about']}</a><a class="l" href="{home}#contact">{T[l]['contact']}</a>
 <div class="tabs">{tabs}</div></nav></div>'''
 def tabs(l, urls):
     n = {'en': 'English', 'bm': 'Melayu'}
     return ''.join(f'<a href="{urls[k]}" lang="{HL[k]}"{" aria-current=page" if k==l else ""}>{n[k]}</a>' for k in urls)
 def foot(l):
     t = T[l]
-    return f'''<footer><div class="wrap"><a href="https://jumpadoc.my">JumpaDoc</a><a href="/mediakit/">{t['kit']}</a><a href="{'/en/' if l=='en' else '/ms/'}">{t['old']}</a><a href="/feed.xml">RSS</a>
+    return f'''<footer><div class="wrap"><a href="{WA}">WhatsApp {PHONE}</a><a href="mailto:{MAIL}">{MAIL}</a><a href="/mediakit/">{t['kit']}</a><a href="{'/en/' if l=='en' else '/ms/'}">{t['old']}</a><a href="/feed.xml">RSS</a>
 <p>© {date.today().year} Dr Bryan Kek</p></div></footer>'''
+def share(name, title, art=None):
+    """Draws the share picture and returns its address. The code at the end changes with the picture, so apps fetch the new one."""
+    f = OUT/'art'/f'share-{name}.jpg'; card(title, f, art)
+    key = hashlib.sha256(title.encode() + (Path(art).read_bytes() if art else b'') + (ROOT/'blog'/'cards.py').read_bytes()).hexdigest()[:8]
+    return f'/art/share-{name}.jpg?v={key}'
 def home(l, posts, pub):
     t = T[l]; mine = [p for p in posts if l in p]
     li = ''.join(f'''<li><a class="item" href="/{DIR[l]}/{p['slug']}/"><time datetime="{p['date']}">{day(p['date'],l)}</time><div class="{'has-art' if p['art'] else ''}"><div><h3>{e(p[l]['title'])}</h3><p>{e(p[l]['sum'])}</p></div>{f'<img src="{p["art"]}" width="1200" height="630" alt="" loading="lazy">' if p['art'] else ''}</div></a></li>''' for p in mine)
     pl = ''.join(f'''<li><a class="item small" href="{e(x['url'])}" target="_blank" rel="noopener"><span class="from">{e(x['outlet'])}<br>{day(x['date'],l)}</span><h3 lang="en">{e(x['title'])}</h3></a></li>''' for x in pub)
     cv = ''.join(f'<li><span>{a}</span><div><b>{b}</b><span>{c}</span></div></li>' for a, b, c in t['cv'])
+    wk = ''.join(f'<li><a class="item" href="{u}" target="_blank" rel="noopener"><span class="from">{re.sub("https://|/en$", "", u)}</span><div><h3>{n}</h3><p>{x}</p></div></a></li>' for n, u, x in t['work'])
+    bio = ''.join(f'<p>{x}</p>' for x in t['bio'])
     so = ''.join(f'<a class="btn" href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SOCIAL)
     body = f'''{nav(l, tabs(l, {'en':'/','bm':'/bm/'}))}
 <main id="main">
 <header class="hero"><div class="wrap"><div><h1>{t['hero']}</h1><p class="lead">{t['lead']}</p></div><img class="face" src="/assets/blog-portrait.webp" width="640" height="640" alt="Dr Bryan Kek"></div></header>
 <section id="writing"><div class="wrap"><h2 class="h2">{t['latest']}</h2>{f'<ul class="list">{li}</ul>' if li else f'<p class="empty">{t["empty"]}</p>'}</div></section>
 <section id="published" style="padding-top:0"><div class="wrap"><h2 class="h2">{t['pub']}</h2><ul class="list">{pl}</ul></div></section>
-<section id="about" class="about on"><div class="wrap"><div><h2 class="h2">{t['about']}</h2><p>{t['aboutp']}</p><p>{t['disc']}</p><div class="links">{so}</div></div><ul class="cv">{cv}</ul></div></section>
+<section id="projects" style="padding-top:0"><div class="wrap"><h2 class="h2">{t['projects']}</h2><ul class="list">{wk}</ul></div></section>
+<section id="about" class="about on"><div class="wrap"><div><h2 class="h2">{t['about']}</h2>{bio}<p>{t['disc']}</p></div><ul class="cv">{cv}</ul></div></section>
+<section id="contact"><div class="wrap"><h2 class="h2">{t['contact']}</h2><p class="lead">{t['contactp']} <b>{t['emg']}</b></p>
+<ul class="reach"><li><span>WhatsApp</span><a href="{WA}" target="_blank" rel="noopener">{PHONE}</a></li><li><span>{t['call']}</span><a href="{TEL}">{PHONE}</a></li><li><span>{t['email']}</span><a href="mailto:{MAIL}">{MAIL}</a></li></ul>
+<h3 class="follow">{t['follow']}</h3><div class="links">{so}</div></div></section>
 </main>{foot(l)}'''
-    return page(l, 'Dr Bryan Kek', t['lead'], '/' if l == 'en' else '/bm/', body, alt={'en': '/', 'bm': '/bm/'})
+    return page(l, 'Dr Bryan Kek', t['lead'], '/' if l == 'en' else '/bm/', body, alt={'en': '/', 'bm': '/bm/'}, img=share(f'home-{l}', t['hero']))
 def article(p, l):
     t, a = T[l], p[l]; path = f"/{DIR[l]}/{p['slug']}/"; url = SITE + path
     urls = {k: f"/{DIR[k]}/{p['slug']}/" for k in DIR if k in p}
@@ -129,7 +162,7 @@ def article(p, l):
 <div class="col"><div class="share"><strong>{t['share']}</strong><a class="btn y" href="https://wa.me/?text={quote(a['title']+' '+url)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="https://www.facebook.com/sharer/sharer.php?u={quote(url, safe='')}" target="_blank" rel="noopener">Facebook</a><button class="btn" type="button" id="copy">{t['copy']}</button></div></div>
 </article></main>{foot(l)}
 <script>document.getElementById('copy').onclick=async function(){{try{{await navigator.clipboard.writeText({json.dumps(url)});this.textContent={json.dumps(t['copied'])}}}catch(x){{prompt('',{json.dumps(url)})}}}}</script>'''
-    return page(l, f"{a['title']} | Dr Bryan Kek", a['sum'], path, body, 'article', urls, f'\n<script type="application/ld+json">{ld}</script>', p['art'])
+    return page(l, f"{a['title']} | Dr Bryan Kek", a['sum'], path, body, 'article', urls, f'\n<script type="application/ld+json">{ld}</script>', share(f"{p['slug']}-{l}", a['title'], POSTS/p['slug']/('art.'+p['art'][-3:]) if p['art'] else None))
 def put(path, text):
     f = OUT/path; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(text)
 posts = load(); pub = json.loads((ROOT/'blog'/'published.json').read_text())

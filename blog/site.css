@@ -1,4 +1,4 @@
-/* Dr Bryan Kek: the blog. JumpaDoc look (navy, mist, Nunito) with BERSAMA kancil yellow as the accent. */
+/* Dr Bryan Kek: the blog. Navy, mist and Nunito with BERSAMA kancil yellow as the accent. */
 :root{--navy:#202070;--navy-deep:#16165a;--ink:#1b315e;--muted:#4a4a78;--yellow:#eebd00;--mist:#e8f6fd;--mist-line:#cdeaf8;--line:#e4e4f0;--on-navy:#c7c7f0;--green:#1a7f37;
 --display:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;--sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}
@@ -60,6 +60,10 @@ img[src$='.jpg']{image-rendering:auto!important}
 .on .btn:not(.y){background:none;color:#fff;border-color:rgba(255,255,255,.6)}
 .on .btn:not(.y):hover{background:var(--navy-deep)}
 .on :focus-visible{outline-color:var(--yellow)}
+.reach{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:24px}
+.reach span{display:block;font-size:14px;font-weight:500;color:var(--muted)}
+.reach a{font:800 26px/1.5 var(--display);text-decoration-color:var(--yellow);text-decoration-thickness:4px;text-underline-offset:6px;overflow-wrap:anywhere}
+.follow{font-size:20px;margin-top:44px}.follow+.links{margin-top:14px}
 footer{background:var(--navy-deep);color:var(--on-navy);font-size:14px;padding:32px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
 footer a{color:#fff;padding:6px 0}
@@ -80,6 +84,7 @@ footer p{margin:0;flex-basis:100%}
 .bio{font-size:16px;line-height:1.6;color:var(--muted);border-top:4px solid var(--yellow);padding-top:20px;margin-top:40px!important}
 .share{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-bottom:64px}
 .share strong{flex-basis:100%;color:var(--navy)}
+@media(max-width:980px){.nav a.l{display:none}}
 @media(max-width:760px){
 .wrap,.col{padding:0 20px}
 .nav{gap:12px;padding-left:14px}.nav a.l{display:none}
@@ -90,6 +95,7 @@ section{padding:52px 0}.h2{font-size:28px}
 .item{grid-template-columns:minmax(0,1fr);gap:4px;padding:20px 0}.item h3{font-size:21px}.item time,.item .from{padding:0}
 .has-art{grid-template-columns:minmax(0,1fr);gap:12px}.has-art img{order:-1}.art{margin-top:24px;border-radius:14px}
 .about .wrap{grid-template-columns:minmax(0,1fr);gap:32px}
+.reach{grid-template-columns:minmax(0,1fr);gap:16px}.reach a{font-size:23px}
 .post-head{padding:104px 0 32px;border-bottom-left-radius:44px}.post-head h1{font-size:32px}
 .by .tabs{margin-left:0}.body{font-size:18px;padding-top:32px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.btn{transition:background .15s,transform .1s}}
